@@ -92,12 +92,12 @@ function getState(t){
   }
   else if(t<24.3){
     const u=seg(t,23.1,24.3),e=ease(u);S.mx=lerp(130,58,e);S.my=GY-120*Math.sin(Math.PI*u);S.rot=-.2-(TAU*2-.2)*e;S.eye=.6;S.mouth=1;up(2.3);
-    S.bx=lerp(288,272,e);S.byo=-6*Math.abs(Math.sin(u*10))*(1-u);S.lines=.4;
+    S.bx=lerp(288,302,e);S.byo=-6*Math.abs(Math.sin(u*10))*(1-u);S.lines=.4;
   }
-  else if(t<26){S.show=false;S.bx=272;S.bush=1-seg(t,24.3,26);}
-  else if(t<26.9){const u=seg(t,26,26.9);S.bx=272;S.mx=lerp(58,142,u);S.my=GY+30*(1-u)-150*Math.sin(Math.PI*u);S.rot=.35*Math.sin(u*TAU);S.hat=true;S.eye=1;S.mouth=.7;up(2.2);S.bush=.5*(1-u);}
-  else if(t<27.7){const u=seg(t,26.9,27.7);S.bx=272;S.mx=142;S.hat=true;S.my=GY-5*Math.abs(Math.sin(u*TAU));S.eye=lerp(1,.5,u);S.looky=-5;S.mouth=.35*u;S.armL=-.25;S.armR=lerp(-.25,2.9,ease(seg(t,27.1,27.5)));}
-  else{S.bx=272;S.mx=142+Math.sin(t*48)*1.5;S.my=GY-Math.abs(Math.sin(t*13))*6;S.rot=.05*Math.sin(t*13);S.laugh=1;S.hat=true;S.armL=.8;S.armR=-.8;}
+  else if(t<26){S.show=false;S.bx=302;S.bush=1-seg(t,24.3,26);}
+  else if(t<26.9){const u=seg(t,26,26.9);S.bx=302;S.mx=lerp(58,152,u);S.my=GY+30*(1-u)-150*Math.sin(Math.PI*u);S.rot=.35*Math.sin(u*TAU);S.hat=true;S.eye=1;S.mouth=.7;up(2.2);S.bush=.5*(1-u);}
+  else if(t<27.7){const u=seg(t,26.9,27.7);S.bx=302;S.mx=152;S.hat=true;S.my=GY-5*Math.abs(Math.sin(u*TAU));S.eye=lerp(1,.5,u);S.looky=-5;S.mouth=.35*u;S.armL=-.25;S.armR=lerp(-.25,2.9,ease(seg(t,27.1,27.5)));}
+  else{S.bx=302;S.mx=152+Math.sin(t*48)*1.5;S.my=GY-Math.abs(Math.sin(t*13))*6;S.rot=.05*Math.sin(t*13);S.laugh=1;S.hat=true;S.armL=.8;S.armR=-.8;}
   return S;
 }
 
@@ -381,7 +381,7 @@ function render(t){
   puff(t,10.55,150,GY-20,16,LEAFCOLS);
   puff(t,24.3,60,GY-80,16,LEAFCOLS,1.4);
   puff(t,26,58,GY-100,12,LEAFCOLS,1.2);
-  puff(t,26.9,142,GY-6,8,['#e8d9a8','#f4ecc8'],.7,90);
+  puff(t,26.9,152,GY-6,8,['#e8d9a8','#f4ecc8'],.7,90);
   const di=t-23.1;if(di>=0&&di<.6){for(let i=0;i<6;i++){const a=i*TAU/6+.3;ctx.globalAlpha=1-di/.6;star(180+Math.cos(a)*di*170,GY-70+Math.sin(a)*di*170,12,di*6,'#fff6a8');}ctx.globalAlpha=1;}
   drawBush(S,t);
   drawBulb(S,t);
